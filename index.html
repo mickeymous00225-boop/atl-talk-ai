@@ -1,135 +1,44 @@
-
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATL TALK AI</title>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090817"><title>ATL TALK AI</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080B1A;color:white;
- font-family:Arial,sans-serif;padding:22px;
-}
-header{text-align:center;padding:20px 0}
-.logo{font-size:29px;font-weight:bold;color:#A78BFA}
-header p{color:#aaa}
-h2{font-size:22px;margin-top:30px}
-.welcome{color:#aaa;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.card{
- background:#151A30;border:1px solid #292E4B;
- border-radius:17px;padding:20px 12px;
- min-height:145px;cursor:pointer;
-}
-.card:active{background:#292044}
-.emoji{font-size:30px}
-.card h3{font-size:16px;margin:13px 0 7px}
-.card p{font-size:12px;color:#aaa;line-height:1.5}
-button{
- background:#8057F5;color:white;border:0;
- border-radius:12px;padding:14px 20px;
- font-weight:bold;cursor:pointer;
-}
-.progress{
- background:#151A30;padding:20px;
- border-radius:16px;margin-top:25px;
-}
-.bar{background:#30354A;height:9px;border-radius:10px}
-.fill{background:#A78BFA;width:10%;height:9px;border-radius:10px}
-#content{
- display:none;background:#151A30;
- padding:20px;border-radius:16px;margin-top:20px;
-}
-#content p{color:#ccc;line-height:1.7}
-.back{margin-top:15px}
-footer{text-align:center;color:#777;margin-top:35px;font-size:12px}
-</style>
-</head>
-<body>
-
-<header>
- <div class="logo">ATL TALK AI</div>
- <p>🇺🇸 Learn American English with AI</p>
-</header>
-
-<main id="dashboard">
- <h2>Welcome to ATL TALK AI!</h2>
- <p class="welcome">Your English learning journey starts here.</p>
-
- <h2>Explore your learning</h2>
-
- <div class="grid">
-  <div class="card" onclick="openPage('courses')">
-   <div class="emoji">📚</div>
-   <h3>English Courses</h3>
-   <p>Learn English step by step.</p>
-  </div>
-
-  <div class="card" onclick="openPage('exercises')">
-   <div class="emoji">🧠</div>
-   <h3>Exercises</h3>
-   <p>Practice your English skills.</p>
-  </div>
-
-  <div class="card" onclick="openPage('conversation')">
-   <div class="emoji">💬</div>
-   <h3>AI Conversation</h3>
-   <p>Practice everyday conversations.</p>
-  </div>
-
-  <div class="card" onclick="openPage('progress')">
-   <div class="emoji">📊</div>
-   <h3>My Progress</h3>
-   <p>Follow your learning journey.</p>
-  </div>
- </div>
-
- <div class="progress">
-  <h3>⭐ Your learning progress</h3>
-  <p style="color:#aaa;font-size:13px">Keep practicing every day!</p>
-  <div class="bar"><div class="fill"></div></div>
-  <p style="color:#aaa;font-size:12px">Getting started: 10%</p>
- </div>
-</main>
-
-<section id="content">
- <h2 id="pageTitle"></h2>
- <div id="pageText"></div>
- <button class="back" onclick="goBack()">← Back to dashboard</button>
-</section>
-
-<footer>ATL TALK AI © 2026</footer>
-
+:root{--bg:#090817;--p:#17142d;--v:#9865f5;--t:#f6f2ff;--m:#bdb4d1}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#28194b,#090817 55%);color:var(--t);font-family:Arial,sans-serif}header{text-align:center;padding:22px 12px}header h1{color:#c7a5ff;letter-spacing:2px;margin:0}header p,.muted{color:var(--m)}main{max-width:720px;margin:auto;padding:10px 15px 35px}.panel{background:var(--p);border:1px solid #49366f;border-radius:17px;padding:17px;margin:12px 0}h2,h3{color:#d5baff}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}button{background:linear-gradient(120deg,#8957ed,#bd63db);color:white;border:0;border-radius:11px;padding:13px;font-size:15px;font-weight:bold;margin:5px 3px;cursor:pointer}.card{background:#211b3d;border:1px solid #514071;text-align:left;width:100%;min-height:88px}.card strong{display:block;margin-bottom:7px}.secondary,.option{background:#30284c;border:1px solid #69518e}.option{display:block;width:100%;text-align:left;margin:9px 0}.hidden{display:none}.word{padding:10px 0;border-bottom:1px solid #39304e}.word span{color:var(--m)}.feedback{padding:12px;background:#292342;border-radius:10px;margin-top:12px}.good{color:#5ee0ad}.bad{color:#ff9caa}.bar{height:11px;background:#39304e;border-radius:20px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,#8957ed,#d66cff);width:0}input{width:100%;padding:13px;background:#0e0c1c;color:white;border:1px solid #69518e;border-radius:10px;font-size:16px}footer{text-align:center;color:var(--m);font-size:12px;padding:18px}@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>ATL TALK AI 🇺🇸</h1><p>Apprends l'anglais américain, étape par étape.</p></header><main>
+<section id="dashboard"><div class="panel"><h2>Bienvenue !</h2><p>Ta première leçon : <b>Greetings — Les salutations</b>.</p><p class="muted">Apprends, écoute et entraîne-toi.</p><div class="bar"><div id="progressBar"></div></div><p class="muted" id="progressLabel">Progression : 0 %</p>⭐ <span id="stars">0</span> · Leçons terminées : <span id="completed">0</span></div>
+<div class="grid">
+<button class="card" onclick="show('course')"><strong>📘 Cours</strong><span class="muted">Vocabulaire et explications</span></button>
+<button class="card" onclick="show('pronunciation')"><strong>🔊 Prononciation</strong><span class="muted">Écouter les phrases</span></button>
+<button class="card" onclick="startQuiz('quiz')"><strong>🧠 Exercices</strong><span class="muted">Quiz et corrections</span></button>
+<button class="card" onclick="startQuiz('translation')"><strong>🌍 Traduction</strong><span class="muted">Français vers anglais</span></button>
+<button class="card" onclick="show('dialogue')"><strong>💬 Dialogue</strong><span class="muted">Conversation guidée</span></button>
+<button class="card" onclick="show('conversation')"><strong>🤖 Conversation IA</strong><span class="muted">Démonstration guidée</span></button>
+<button class="card" onclick="show('progress')"><strong>🏆 Ma progression</strong><span class="muted">Résultats et récompenses</span></button></div></section>
+<section id="course" class="panel hidden"><h2>📘 Leçon 1 — Greetings</h2><p>Quelques salutations courantes en anglais américain :</p>
+<div class="word"><b>Hello!</b> <span>— Bonjour !</span></div><div class="word"><b>Hi!</b> <span>— Salut !</span></div><div class="word"><b>Good morning!</b> <span>— Bonjour (matin) !</span></div><div class="word"><b>Good afternoon!</b> <span>— Bonjour (après-midi) !</span></div><div class="word"><b>Good evening!</b> <span>— Bonsoir !</span></div><div class="word"><b>How are you?</b> <span>— Comment vas-tu ?</span></div><div class="word"><b>I'm fine, thanks.</b> <span>— Je vais bien, merci.</span></div><div class="word"><b>See you later!</b> <span>— À plus tard !</span></div><button onclick="show('pronunciation')">Écouter les phrases</button><button class="secondary" onclick="back()">Retour</button></section>
+<section id="pronunciation" class="panel hidden"><h2>🔊 Prononciation</h2><p class="muted">Appuie sur une phrase pour l'entendre. La voix dépend des langues installées sur ton téléphone.</p><div id="speechButtons"></div><p id="speechNotice" class="muted"></p><button class="secondary" onclick="back()">Retour</button></section>
+<section id="quiz" class="panel hidden"><h2>🧠 Exercices</h2><div id="quizArea"></div><button class="secondary" onclick="back()">Quitter</button></section>
+<section id="translation" class="panel hidden"><h2>🌍 Traduction</h2><div id="translationArea"></div><button class="secondary" onclick="back()">Quitter</button></section>
+<section id="dialogue" class="panel hidden"><h2>💬 Dialogue — Faire connaissance</h2><p><b>Alex:</b> Hi! How are you?</p><p><b>Sam:</b> I'm fine, thanks. How are you?</p><p><b>Alex:</b> I'm good, thank you.</p><p><b>Sam:</b> Nice to meet you!</p><p><b>Alex:</b> Nice to meet you too!</p><p class="muted">Salut ! Comment vas-tu ? — Je vais bien, merci. Et toi ? — Je vais bien, merci. — Enchanté ! — Enchanté aussi !</p><button onclick="speak('Hi! How are you?')">Écouter Alex</button><button onclick="speak('I am fine, thanks. How are you?')">Écouter Sam</button><button class="secondary" onclick="back()">Retour</button></section>
+<section id="conversation" class="panel hidden"><h2>🤖 Conversation guidée</h2><p>Cette démonstration prépare la future connexion au véritable assistant IA.</p><p>Essaie de te présenter en anglais : “My name is …”</p><input id="nameInput" placeholder="Écris ton prénom"><button onclick="practiceName()">Envoyer</button><div id="conversationReply" class="feedback hidden"></div><button class="secondary" onclick="back()">Retour</button></section>
+<section id="progress" class="panel hidden"><h2>🏆 Ma progression</h2><p>Étoiles : ⭐ <b id="progressStars">0</b></p><p>Leçons terminées : <b id="progressCompleted">0</b></p><p>Meilleur résultat : <b id="bestScore">0/20</b></p><div id="certificate" class="feedback">Obtiens au moins 16/20 à l'exercice pour débloquer ton badge.</div><button class="secondary" onclick="back()">Retour</button></section>
+</main><footer>ATL TALK AI · Apprendre, pratiquer, progresser.</footer>
 <script>
-function openPage(page){
- const titles={
-  courses:"📚 English Courses",
-  exercises:"🧠 Interactive Exercises",
-  conversation:"💬 AI Conversation",
-  progress:"📊 My Progress"
- };
-
- const texts={
-  courses:"<p>Choose your English level:</p><p>🟢 Beginner</p><p>🟡 Intermediate</p><p>🔴 Advanced</p><p>More lessons coming soon!</p>",
-  exercises:"<p>Test your English!</p><p>What does 'Hello' mean in French?</p><button onclick=\"alert('Correct! Hello means Bonjour.')\">Bonjour</button> <button onclick=\"alert('Try again!')\">Au revoir</button>",
-  conversation:"<p>Welcome to your English practice space!</p><p>Try this phrase:</p><p><b>Hello! How are you today?</b></p><p>This is a practice demonstration. AI conversations will be connected in a future update.</p>",
-  progress:"<p>⭐ Your progress</p><p>Lessons completed: 0</p><p>Exercises completed: 0</p><p>Keep learning every day!</p>"
- };
-
- document.getElementById("dashboard").style.display="none";
- document.getElementById("content").style.display="block";
- document.getElementById("pageTitle").textContent=titles[page];
- document.getElementById("pageText").innerHTML=texts[page];
-}
-
-function goBack(){
- document.getElementById("content").style.display="none";
- document.getElementById("dashboard").style.display="block";
-}
-</script>
-
-</body>
-  </html>
-
-  
+const phrases=["Hello!","Hi!","Good morning!","Good afternoon!","Good evening!","How are you?","I'm fine, thanks.","See you later!"];
+const questions=[{q:'Que signifie “Hello!” ?',a:['Bonjour !','Au revoir !','Merci !'],c:0,w:'Hello signifie Bonjour.'},{q:'Comment dit-on “Salut !” ?',a:['Good evening!','Hi!','See you later!'],c:1,w:'Hi signifie Salut.'},{q:'Que signifie “How are you?” ?',a:['Où vas-tu ?','Comment vas-tu ?','Qui es-tu ?'],c:1,w:'How are you? signifie Comment vas-tu ?'},{q:'Quelle phrase signifie “Je vais bien, merci” ?',a:["I'm fine, thanks.","Good morning!","See you later!"],c:0,w:"I'm fine, thanks signifie Je vais bien, merci."},{q:'Comment dit-on “À plus tard” ?',a:['Hello!','Good afternoon!','See you later!'],c:2,w:'See you later signifie À plus tard.'}];
+const translations=[{q:'Bonjour !',a:['Hello!','Thank you!','Goodbye!'],c:0},{q:'Bonsoir !',a:['Good morning!','Good evening!','Hi!'],c:1},{q:'Comment vas-tu ?',a:['How are you?','What is your name?','See you later!'],c:0},{q:'Merci !',a:['Please!','Sorry!','Thank you!'],c:2},{q:'À plus tard !',a:['See you later!','Good evening!','Good morning!'],c:0}];
+let current=0,score=0,mode='quiz',answered=false;
+function data(){try{return JSON.parse(localStorage.getItem('atlTalkProgress'))||{stars:0,completed:0,best:0}}catch(e){return{stars:0,completed:0,best:0}}}
+function save(d){localStorage.setItem('atlTalkProgress',JSON.stringify(d));update()}
+function update(){let d=data();['stars','progressStars'].forEach(id=>document.getElementById(id).textContent=d.stars);['completed','progressCompleted'].forEach(id=>document.getElementById(id).textContent=d.completed);document.getElementById('bestScore').textContent=d.best+'/20';document.getElementById('progressBar').style.width=(d.completed?100:0)+'%';document.getElementById('progressLabel').textContent='Progression : '+(d.completed?100:0)+' %';document.getElementById('certificate').textContent=d.best>=16?'🏅 Badge débloqué : Réussite — Leçon 1 !':'Obtiens au moins 16/20 à l’exercice pour débloquer ton badge.'}
+function show(id){document.getElementById('dashboard').classList.add('hidden');document.querySelectorAll('main>section.panel').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function back(){document.querySelectorAll('main>section.panel').forEach(s=>s.classList.add('hidden'));document.getElementById('dashboard').classList.remove('hidden');update()}
+function speak(t){if(!('speechSynthesis'in window)){document.getElementById('speechNotice').textContent="La lecture audio n'est pas disponible dans ce navigateur.";return}window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.88;window.speechSynthesis.speak(u)}
+document.getElementById('speechButtons').innerHTML=phrases.map(p=>'<button class="secondary" onclick="speak('+JSON.stringify(p).replace(/"/g,'&quot;')+')">▶ '+p+'</button>').join('');
+function startQuiz(m){mode=m;current=0;score=0;answered=false;show(m);render()}
+function render(){let list=mode==='quiz'?questions:translations,area=document.getElementById(mode==='quiz'?'quizArea':'translationArea');if(current>=list.length){finish(area);return}let q=list[current];area.innerHTML='<p class="muted">Question '+(current+1)+' sur 5</p><h3>'+q.q+'</h3>'+q.a.map((a,i)=>'<button class="option" onclick="choose('+i+')">'+a+'</button>').join('')+'<div id="answerFeedback"></div>'}
+function choose(i){if(answered)return;answered=true;let q=(mode==='quiz'?questions:translations)[current],ok=i===q.c;if(ok)score++;document.getElementById('answerFeedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'">'+(ok?'Bonne réponse !':'Pas tout à fait.')+' '+(q.w||('Bonne réponse : '+q.a[q.c]))+'</div><button onclick="next()">Continuer</button>'}
+function next(){current++;answered=false;render()}
+function finish(area){let mark=score*4;area.innerHTML='<h3>Résultat : '+mark+'/20</h3><p>'+score+' bonne(s) réponse(s) sur 5.</p><p>'+(mark>=16?'Excellent travail !':'Continue à pratiquer, tu peux recommencer.')+'</p><button onclick="startQuiz(mode)">Recommencer</button><button class="secondary" onclick="back()">Tableau de bord</button>';if(mode==='quiz'){let d=data();d.best=Math.max(d.best,mark);if(mark>=16){d.stars+=3;d.completed=Math.max(1,d.completed)}save(d)}}
+function practiceName(){let n=document.getElementById('nameInput').value.trim(),b=document.getElementById('conversationReply');b.classList.remove('hidden');b.textContent=n?'Great, '+n+'! “My name is '+n+'.” signifie “Je m’appelle '+n+'.”':'Écris ton prénom pour continuer.'}
+update();
+</script></body></html>
