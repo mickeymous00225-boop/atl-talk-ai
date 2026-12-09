@@ -2,92 +2,134 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080B1A">
-  <title>ATL TALK AI</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #080B1A;
-      color: white;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 24px;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 420px;
-    }
-
-    .logo {
-      color: #A78BFA;
-      font-size: 34px;
-      font-weight: bold;
-      margin-bottom: 40px;
-    }
-
-    .flag { font-size: 65px; }
-
-    h1 {
-      font-size: 28px;
-      margin-top: 25px;
-    }
-
-    p {
-      color: #B8B8C8;
-      line-height: 1.6;
-    }
-
-    button {
-      margin-top: 30px;
-      padding: 17px 45px;
-      border: none;
-      border-radius: 30px;
-      background: #8057F5;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:active { transform: scale(0.97); }
-
-    footer {
-      margin-top: 55px;
-      color: #88889A;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATL TALK AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080B1A;color:white;
+ font-family:Arial,sans-serif;padding:22px;
+}
+header{text-align:center;padding:20px 0}
+.logo{font-size:29px;font-weight:bold;color:#A78BFA}
+header p{color:#aaa}
+h2{font-size:22px;margin-top:30px}
+.welcome{color:#aaa;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{
+ background:#151A30;border:1px solid #292E4B;
+ border-radius:17px;padding:20px 12px;
+ min-height:145px;cursor:pointer;
+}
+.card:active{background:#292044}
+.emoji{font-size:30px}
+.card h3{font-size:16px;margin:13px 0 7px}
+.card p{font-size:12px;color:#aaa;line-height:1.5}
+button{
+ background:#8057F5;color:white;border:0;
+ border-radius:12px;padding:14px 20px;
+ font-weight:bold;cursor:pointer;
+}
+.progress{
+ background:#151A30;padding:20px;
+ border-radius:16px;margin-top:25px;
+}
+.bar{background:#30354A;height:9px;border-radius:10px}
+.fill{background:#A78BFA;width:10%;height:9px;border-radius:10px}
+#content{
+ display:none;background:#151A30;
+ padding:20px;border-radius:16px;margin-top:20px;
+}
+#content p{color:#ccc;line-height:1.7}
+.back{margin-top:15px}
+footer{text-align:center;color:#777;margin-top:35px;font-size:12px}
+</style>
 </head>
-
 <body>
-  <main class="app">
-    <div class="logo">ATL TALK AI</div>
 
-    <div class="flag">🇺🇸</div>
+<header>
+ <div class="logo">ATL TALK AI</div>
+ <p>🇺🇸 Learn American English with AI</p>
+</header>
 
-    <h1>Speak American English</h1>
+<main id="dashboard">
+ <h2>Welcome to ATL TALK AI!</h2>
+ <p class="welcome">Your English learning journey starts here.</p>
 
-    <p>
-      Learn English. Speak with confidence.
-      <br>
-      Apprends l'anglais avec l'intelligence artificielle.
-    </p>
+ <h2>Explore your learning</h2>
 
-    <button onclick="alert('Bienvenue sur ATL TALK AI !')">
-      GET STARTED
-    </button>
+ <div class="grid">
+  <div class="card" onclick="openPage('courses')">
+   <div class="emoji">📚</div>
+   <h3>English Courses</h3>
+   <p>Learn English step by step.</p>
+  </div>
 
-    <footer>LEARN • PRACTICE • SPEAK</footer>
-  </main>
+  <div class="card" onclick="openPage('exercises')">
+   <div class="emoji">🧠</div>
+   <h3>Exercises</h3>
+   <p>Practice your English skills.</p>
+  </div>
+
+  <div class="card" onclick="openPage('conversation')">
+   <div class="emoji">💬</div>
+   <h3>AI Conversation</h3>
+   <p>Practice everyday conversations.</p>
+  </div>
+
+  <div class="card" onclick="openPage('progress')">
+   <div class="emoji">📊</div>
+   <h3>My Progress</h3>
+   <p>Follow your learning journey.</p>
+  </div>
+ </div>
+
+ <div class="progress">
+  <h3>⭐ Your learning progress</h3>
+  <p style="color:#aaa;font-size:13px">Keep practicing every day!</p>
+  <div class="bar"><div class="fill"></div></div>
+  <p style="color:#aaa;font-size:12px">Getting started: 10%</p>
+ </div>
+</main>
+
+<section id="content">
+ <h2 id="pageTitle"></h2>
+ <div id="pageText"></div>
+ <button class="back" onclick="goBack()">← Back to dashboard</button>
+</section>
+
+<footer>ATL TALK AI © 2026</footer>
+
+<script>
+function openPage(page){
+ const titles={
+  courses:"📚 English Courses",
+  exercises:"🧠 Interactive Exercises",
+  conversation:"💬 AI Conversation",
+  progress:"📊 My Progress"
+ };
+
+ const texts={
+  courses:"<p>Choose your English level:</p><p>🟢 Beginner</p><p>🟡 Intermediate</p><p>🔴 Advanced</p><p>More lessons coming soon!</p>",
+  exercises:"<p>Test your English!</p><p>What does 'Hello' mean in French?</p><button onclick=\"alert('Correct! Hello means Bonjour.')\">Bonjour</button> <button onclick=\"alert('Try again!')\">Au revoir</button>",
+  conversation:"<p>Welcome to your English practice space!</p><p>Try this phrase:</p><p><b>Hello! How are you today?</b></p><p>This is a practice demonstration. AI conversations will be connected in a future update.</p>",
+  progress:"<p>⭐ Your progress</p><p>Lessons completed: 0</p><p>Exercises completed: 0</p><p>Keep learning every day!</p>"
+ };
+
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("content").style.display="block";
+ document.getElementById("pageTitle").textContent=titles[page];
+ document.getElementById("pageText").innerHTML=texts[page];
+}
+
+function goBack(){
+ document.getElementById("content").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+}
+</script>
+
 </body>
-      </html>
+  </html>
+
   
